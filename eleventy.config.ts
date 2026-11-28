@@ -6,7 +6,6 @@ import { relative } from "node:path";
 import {
   ASSETS_DIR, CONTENT_DIR, DATA_DIR, IMAGES_DIR, IMAGES_URL, INCLUDES_DIR, OUTPUT_DIR, PAGES_DIR, PATH_PREFIX,
 } from "./src/paths";
-import { readPages } from "./src/utils/readPages";
 import { tableOfContents } from "./src/filters/tableOfContents";
 import mdAnchor from "markdown-it-anchor"
 import mdAttrs from "markdown-it-attrs"
@@ -45,9 +44,6 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addWatchTarget("src/styles/");
   eleventyConfig.on("eleventy.before", () => Promise.all([bundleScripts(), bundleStyles()]));
 
-  // Page templates live with the code, outside the content folder, so they're added here.
-  // Changing one re-runs this config so the edit is picked up while serving.
-  readPages(PAGES_DIR).forEach(({ path, content }) => eleventyConfig.addTemplate(path, content));
   eleventyConfig.addWatchTarget(PAGES_DIR, { resetConfig: true });
 
   eleventyConfig.addCollection("guides", (api: any) =>
