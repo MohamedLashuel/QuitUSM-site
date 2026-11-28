@@ -1,0 +1,113 @@
+npm notice run quitusm-site@0.1.0 start
+npm notice run tsx node_modules/@11ty/eleventy/cmd.cjs --config=eleventy.config.ts --serve
+[11ty] Writing ./_site/404.html from ./src/404.njk
+[11ty] Writing ./_site/index.html from ./src/index.njk
+[11ty] Writing ./_site/unplug-challenge/index.html from ./src/unplug-challenge.njk
+[11ty] Writing ./_site/blog/index.html from ./src/blog/index.njk
+[11ty] Writing ./_site/guides/blockers/index.html from ./src/guides/blockers.md (njk)
+[11ty] Writing ./_site/guides/tips/index.html from ./src/guides/tips.md (njk)
+[11ty] Copied 70 Wrote 6 files in 0.27 seconds (v3.1.8)
+[11ty] Watching…
+[11ty] Server at http://localhost:8080/QuitUSM-site/
+[11ty] File deleted: ./public/images/apps/stayfree.svg
+[11ty] File deleted: ./public/images/apps/pluckeye.svg
+[11ty] File deleted: ./public/images/apps/blockusm.png
+[11ty] File deleted: ./public/images/apps/coldturkey.png
+[11ty] File deleted: ./public/images/apps/ivblock.png
+[11ty] File deleted: ./public/images/apps/leechblock-ng.png
+[11ty] File deleted: ./public/images/apps/pluckeye.png
+[11ty] File deleted: ./public/images/apps/screenzen.png
+[11ty] File deleted: ./public/images/apps/socialfocus.png
+[11ty] File deleted: ./public/images/apps/stayfree.png
+[11ty] File deleted: ./public/images/icons/platforms/browser.svg
+[11ty] File deleted: ./public/images/icons/platforms/apple.svg
+[11ty] File added: ./public/images/icons/apps/coldturkey.png
+[11ty] File added: ./public/images/icons/apps/blockusm.png
+[11ty] File added: ./public/images/icons/apps/ivblock.png
+[11ty] File added: ./public/images/icons/apps/leechblock-ng.png
+[11ty] File added: ./public/images/icons/apps/pluckeye.png
+[11ty] Problem writing Eleventy templates:
+[11ty] 1. Having trouble rendering njk template ./src/guides/blockers.md (via TemplateContentRenderError)
+[11ty] 2. (./src/guides/blockers.md)
+[11ty]   EleventyNunjucksError: Error with Nunjucks paired shortcode `appcard` (via Template render error)
+[11ty] 3. app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty] 
+[11ty] Original error stack trace: Error: app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty]     at validateApp (/home/mohamed/Coding/USMsite/src/shortcodes/app.ts:36:51)
+[11ty]     at Object.<anonymous> (/home/mohamed/Coding/USMsite/eleventy.config.ts:56:26)
+[11ty]     at Object.fn (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Benchmark/BenchmarkGroup.js:37:23)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:336:22
+[11ty]     at eval (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:13:1)
+[11ty]     at PairedShortcodeFunction.run (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:294:5)
+[11ty]     at Template.root [as rootRenderFunc] (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:10:35)
+[11ty]     at Template.render (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:454:10)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:471:9
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Markdown.js:83:42
+[11ty] Wrote 0 files in 0.04 seconds (v3.1.8)
+[11ty] You saved while Eleventy was running, let’s run again. (3 changes)
+[11ty] File added: ./public/images/icons/apps/screenzen.png
+[11ty] File added: ./public/images/icons/apps/socialfocus.png
+[11ty] File added: ./public/images/icons/apps/stayfree.png
+[11ty] File added: ./public/images/icons/platforms/ios.svg
+[11ty] File added: ./public/images/icons/platforms/edge.svg
+[11ty] File changed: ./src/_data/apps.json
+[11ty] File added: ./public/images/icons/platforms/macos.svg
+[11ty] Problem writing Eleventy templates:
+[11ty] 1. Having trouble rendering njk template ./src/guides/blockers.md (via TemplateContentRenderError)
+[11ty] 2. (./src/guides/blockers.md)
+[11ty]   EleventyNunjucksError: Error with Nunjucks paired shortcode `appcard` (via Template render error)
+[11ty] 3. app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty] 
+[11ty] Original error stack trace: Error: app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty]     at validateApp (/home/mohamed/Coding/USMsite/src/shortcodes/app.ts:36:51)
+[11ty]     at Object.<anonymous> (/home/mohamed/Coding/USMsite/eleventy.config.ts:56:26)
+[11ty]     at Object.fn (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Benchmark/BenchmarkGroup.js:37:23)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:336:22
+[11ty]     at eval (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:13:1)
+[11ty]     at PairedShortcodeFunction.run (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:294:5)
+[11ty]     at Template.root [as rootRenderFunc] (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:10:35)
+[11ty]     at Template.render (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:454:10)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:471:9
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Markdown.js:83:42
+[11ty] Wrote 0 files in 0.02 seconds (v3.1.8)
+[11ty] You saved while Eleventy was running, let’s run again. (7 changes)
+[11ty] Problem writing Eleventy templates:
+[11ty] 1. Having trouble rendering njk template ./src/guides/blockers.md (via TemplateContentRenderError)
+[11ty] 2. (./src/guides/blockers.md)
+[11ty]   EleventyNunjucksError: Error with Nunjucks paired shortcode `appcard` (via Template render error)
+[11ty] 3. app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty] 
+[11ty] Original error stack trace: Error: app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty]     at validateApp (/home/mohamed/Coding/USMsite/src/shortcodes/app.ts:36:51)
+[11ty]     at Object.<anonymous> (/home/mohamed/Coding/USMsite/eleventy.config.ts:56:26)
+[11ty]     at Object.fn (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Benchmark/BenchmarkGroup.js:37:23)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:336:22
+[11ty]     at eval (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:13:1)
+[11ty]     at PairedShortcodeFunction.run (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:294:5)
+[11ty]     at Template.root [as rootRenderFunc] (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:10:35)
+[11ty]     at Template.render (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:454:10)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:471:9
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Markdown.js:83:42
+[11ty] Wrote 0 files in 0.02 seconds (v3.1.8)
+[11ty] Watching…
+[11ty] File deleted: ./public/images/icons/apps/pluckeye.png
+[11ty] File added: ./public/images/icons/apps/plucky.png
+[11ty] Problem writing Eleventy templates:
+[11ty] 1. Having trouble rendering njk template ./src/guides/blockers.md (via TemplateContentRenderError)
+[11ty] 2. (./src/guides/blockers.md)
+[11ty]   EleventyNunjucksError: Error with Nunjucks paired shortcode `appcard` (via Template render error)
+[11ty] 3. app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty] 
+[11ty] Original error stack trace: Error: app shortcode: "leechblock-ng" needs a name, an icon and a price
+[11ty]     at validateApp (/home/mohamed/Coding/USMsite/src/shortcodes/app.ts:36:51)
+[11ty]     at Object.<anonymous> (/home/mohamed/Coding/USMsite/eleventy.config.ts:56:26)
+[11ty]     at Object.fn (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Benchmark/BenchmarkGroup.js:37:23)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:336:22
+[11ty]     at eval (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:13:1)
+[11ty]     at PairedShortcodeFunction.run (file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:294:5)
+[11ty]     at Template.root [as rootRenderFunc] (eval at _compile (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:527:18), <anonymous>:10:35)
+[11ty]     at Template.render (/home/mohamed/Coding/USMsite/node_modules/nunjucks/src/environment.js:454:10)
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Nunjucks.js:471:9
+[11ty]     at file:///home/mohamed/Coding/USMsite/node_modules/@11ty/eleventy/src/Engines/Markdown.js:83:42
+[11ty] Wrote 0 files in 0.02 seconds (v3.1.8)
+[11ty] Watching…

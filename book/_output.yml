@@ -3,7 +3,7 @@ bookdown::bs4_book:
   config:
     toc:
       before: |
-        <li><a href="./">QuitUSM</a></li>
+        <li><a href="./">The QuitUSM Book</a></li>
       after: |
         <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
     edit: null

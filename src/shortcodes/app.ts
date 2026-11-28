@@ -1,27 +1,35 @@
+import { readdirSync } from "node:fs";
+import { parse } from "node:path";
 import markdownIt from "markdown-it";
 import { icon } from "./icon";
 
+export const APP_ICON_DIR = "public/images/icons/apps";
+const APP_ICON_URL = "/images/icons/apps";
+
 export const PLATFORMS = {
-  chrome: { label: "Chrome", icon: "chrome" },
-  firefox: { label: "Firefox", icon: "firefox" },
-  edge: { label: "Edge", icon: "browser" },
-  safari: { label: "Safari", icon: "safari" },
-  ios: { label: "iOS", icon: "apple" },
-  android: { label: "Android", icon: "android" },
-  windows: { label: "Windows", icon: "windows" },
-  macos: { label: "macOS", icon: "apple" },
-  linux: { label: "Linux", icon: "linux" },
-  web: { label: "Website", icon: "web" },
+  chrome: "Chrome",
+  firefox: "Firefox",
+  edge: "Edge",
+  safari: "Safari",
+  ios: "iOS",
+  android: "Android",
+  windows: "Windows",
+  macos: "macOS",
+  linux: "Linux",
+  web: "Website",
 } as const;
 
 export type Platform = keyof typeof PLATFORMS;
 
-export type App = {
+/** An app as written in src/_data/apps.json. */
+export type AppData = {
   name: string;
-  icon: string;
   links: Partial<Record<Platform, string>>;
   price: string;
 };
+
+/** A validated app, with its icon URL resolved. */
+export type App = AppData & { icon: string };
 
 const md = markdownIt({ html: true });
 
@@ -30,24 +38,36 @@ const escapeHtml = (text: string): string =>
 
 const isPlatform = (key: string): key is Platform => Object.hasOwn(PLATFORMS, key);
 
+/** Read on each call so icons added while `npm start` is running are picked up. */
+const listAppIcons = (): string[] => readdirSync(APP_ICON_DIR);
+
+/** Returns the URL of the one icon file named after the app id, or throws if there are none or several. */
+export const findAppIcon = (id: string, files: string[]): string => {
+  const matches = files.filter((file) => parse(file).name === id);
+  if (matches.length !== 1) {
+    throw new Error(`app shortcode: "${id}" needs exactly one icon named "${id}.*" in ${APP_ICON_DIR}, found ${matches.length}`);
+  }
+  return `${APP_ICON_URL}/${matches[0]}`;
+};
+
 /** Throws at build time so a typo in apps.json breaks the build instead of silently dropping content. */
-export const validateApp = (id: string, app: Partial<App> | undefined): App => {
+export const validateApp = (id: string, app: Partial<AppData> | undefined, iconFiles: string[] = listAppIcons()): App => {
   if (!app) throw new Error(`app shortcode: unknown app "${id}" (add it to src/_data/apps.json)`);
-  if (!app.name || !app.icon || !app.price) throw new Error(`app shortcode: "${id}" needs a name, an icon and a price`);
+  if (!app.name || !app.price) throw new Error(`app shortcode: "${id}" needs a name and a price`);
   const links = Object.entries(app.links ?? {});
   if (links.length === 0) throw new Error(`app shortcode: "${id}" has no download links`);
   const unknown = links.map(([key]) => key).filter((key) => !isPlatform(key));
   if (unknown.length > 0) {
     throw new Error(`app shortcode: "${id}" has unknown platform(s) ${unknown.join(", ")}; use one of ${Object.keys(PLATFORMS).join(", ")}`);
   }
-  return app as App;
+  return { ...(app as AppData), icon: findAppIcon(id, iconFiles) };
 };
 
-const platformIcon = (name: string): string => icon(`platforms/${name}`, "app-card__link-icon");
+const platformIcon = (platform: Platform): string => icon(`platforms/${platform}`, "app-card__link-icon");
 
 const renderLink = (appName: string) => ([platform, url]: [string, string]): string => {
-  const { label, icon } = PLATFORMS[platform as Platform];
-  return `<li><a class="app-card__link" href="${escapeHtml(url)}">${platformIcon(icon)}<span class="visually-hidden">Get ${escapeHtml(appName)} for </span>${label}</a></li>`;
+  const label = PLATFORMS[platform as Platform];
+  return `<li><a class="app-card__link" href="${escapeHtml(url)}">${platformIcon(platform as Platform)}<span class="visually-hidden">Get ${escapeHtml(appName)} for </span>${label}</a></li>`;
 };
 
 const renderPrice = (price: string): string => {

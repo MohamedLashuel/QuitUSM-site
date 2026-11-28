@@ -1,13 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PLATFORMS, renderApp, validateApp, type App } from "../src/shortcodes/app";
+import { APP_ICON_DIR, PLATFORMS, findAppIcon, renderApp, validateApp, type App, type AppData } from "../src/shortcodes/app";
 
-const app: App = {
+const data: AppData = {
   name: "Blocker & Co",
-  icon: "/images/apps/blocker.png",
   links: { firefox: "https://example.com/ff", ios: "https://example.com/ios" },
   price: "$5/month",
 };
+const iconFiles = ["blocker.svg", "other.png"];
+const app: App = { ...data, icon: "/images/icons/apps/blocker.svg" };
 
 /** Renders a card into the document and returns its root element. */
 const render = (overrides: Partial<App> = {}, description = "Some **bold** text.") => {
@@ -17,24 +18,42 @@ const render = (overrides: Partial<App> = {}, description = "Some **bold** text.
 
 const find = (card: HTMLElement, element: string) => card.querySelector<HTMLElement>(`.app-card__${element}`);
 
+describe("findAppIcon", () => {
+  it("finds the icon named after the app id, whatever its format", () => {
+    expect(findAppIcon("blocker", iconFiles)).toBe("/images/icons/apps/blocker.svg");
+    expect(findAppIcon("other", iconFiles)).toBe("/images/icons/apps/other.png");
+  });
+  it("matches the whole file name, not a prefix", () => {
+    expect(() => findAppIcon("block", iconFiles)).toThrow(/found 0/);
+  });
+  it("rejects a missing icon", () => {
+    expect(() => findAppIcon("missing", iconFiles)).toThrow(/exactly one icon named "missing\.\*".*found 0/);
+  });
+  it("rejects an ambiguous icon", () => {
+    expect(() => findAppIcon("blocker", [...iconFiles, "blocker.png"])).toThrow(/found 2/);
+  });
+});
+
 describe("validateApp", () => {
-  it("accepts a valid app", () => {
-    expect(validateApp("blocker", app)).toBe(app);
+  it("accepts a valid app and resolves its icon", () => {
+    expect(validateApp("blocker", data, iconFiles)).toEqual(app);
   });
   it("rejects an unknown app id", () => {
-    expect(() => validateApp("missing", undefined)).toThrow(/unknown app "missing"/);
+    expect(() => validateApp("missing", undefined, iconFiles)).toThrow(/unknown app "missing"/);
   });
-  it("rejects an app without a name, icon or price", () => {
-    expect(() => validateApp("blocker", { ...app, name: "" })).toThrow(/needs a name, an icon and a price/);
-    expect(() => validateApp("blocker", { ...app, icon: "" })).toThrow(/needs a name, an icon and a price/);
-    expect(() => validateApp("blocker", { ...app, price: undefined })).toThrow(/needs a name, an icon and a price/);
+  it("rejects an app without a name or price", () => {
+    expect(() => validateApp("blocker", { ...data, name: "" }, iconFiles)).toThrow(/needs a name and a price/);
+    expect(() => validateApp("blocker", { ...data, price: undefined }, iconFiles)).toThrow(/needs a name and a price/);
+  });
+  it("rejects an app without an icon file", () => {
+    expect(() => validateApp("blocker", data, ["other.png"])).toThrow(/exactly one icon/);
   });
   it("rejects an app without links", () => {
-    expect(() => validateApp("blocker", { ...app, links: {} })).toThrow(/no download links/);
+    expect(() => validateApp("blocker", { ...data, links: {} }, iconFiles)).toThrow(/no download links/);
   });
   it("rejects unknown platforms, naming them", () => {
-    const typo = { ...app, links: { firefx: "https://example.com" } } as Partial<App>;
-    expect(() => validateApp("blocker", typo)).toThrow(/unknown platform\(s\) firefx/);
+    const typo = { ...data, links: { firefx: "https://example.com" } } as Partial<AppData>;
+    expect(() => validateApp("blocker", typo, iconFiles)).toThrow(/unknown platform\(s\) firefx/);
   });
 });
 
@@ -101,8 +120,16 @@ describe("renderApp", () => {
 });
 
 describe("PLATFORMS", () => {
-  it("points every platform at an icon file that exists", () => {
-    const missing = Object.values(PLATFORMS).filter(({ icon }) => !existsSync(`public/images/icons/platforms/${icon}.svg`));
+  it("has an icon file for every platform", () => {
+    const missing = Object.keys(PLATFORMS).filter((platform) => !existsSync(`public/images/icons/platforms/${platform}.svg`));
     expect(missing).toEqual([]);
+  });
+});
+
+describe("apps.json", () => {
+  it("has exactly one icon file for every app", () => {
+    const apps = JSON.parse(readFileSync("src/_data/apps.json", "utf8")) as Record<string, AppData>;
+    const files = readdirSync(APP_ICON_DIR);
+    Object.entries(apps).forEach(([id, data]) => expect(() => validateApp(id, data, files)).not.toThrow());
   });
 });

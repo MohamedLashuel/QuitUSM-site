@@ -14,6 +14,5 @@ rmd_files: [
   "Book/how-to-quit.Rmd",
   "Book/summary.Rmd",
   "Book/feedback.Rmd",
-  "Book/APPENDIX-further-reading.Rmd",
-  "Book/APPENDIX-useful-software.Rmd"
+  "Book/APPENDIX-further-reading.Rmd"
 ]

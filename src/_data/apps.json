@@ -1,7 +1,6 @@
 {
   "leechblock-ng": {
     "name": "LeechBlock NG",
-    "icon": "/images/apps/leechblock-ng.png",
     "price": "Free",
     "links": {
       "firefox": "https://addons.mozilla.org/en-US/firefox/addon/leechblock-ng/",
@@ -10,7 +9,6 @@
   },
   "blockusm": {
     "name": "BlockUSM",
-    "icon": "/images/apps/blockusm.png",
     "price": "Free",
     "links": {
       "firefox": "https://addons.mozilla.org/en-US/firefox/addon/blockusm-stop-doomscrolling/",
@@ -19,7 +17,6 @@
   },
   "ivblock": {
     "name": "ivBlock",
-    "icon": "/images/apps/ivblock.png",
     "price": "Free",
     "links": {
       "safari": "https://apps.apple.com/us/app/ivblock-website-blocker/id6749312487"
@@ -27,7 +24,6 @@
   },
   "socialfocus": {
     "name": "SocialFocus",
-    "icon": "/images/apps/socialfocus.png",
     "price": "Free",
     "links": {
       "firefox": "https://addons.mozilla.org/en-US/firefox/addon/socialfocus/",
@@ -37,7 +33,6 @@
   },
   "plucky": {
     "name": "Plucky",
-    "icon": "/images/apps/pluckeye.svg",
     "price": "Free",
     "links": {
       "windows": "https://www.pluckeye.net/",
@@ -48,7 +43,6 @@
   },
   "coldturkey": {
     "name": "Cold Turkey",
-    "icon": "/images/apps/coldturkey.png",
     "price": "$45 for life with free option",
     "links": {
       "windows": "https://getcoldturkey.com/",
@@ -57,7 +51,6 @@
   },
   "screenzen": {
     "name": "ScreenZen",
-    "icon": "/images/apps/screenzen.png",
     "price": "Free",
     "links": {
       "windows": "https://screenzen.co/",
@@ -68,7 +61,6 @@
   },
   "stayfree": {
     "name": "StayFree",
-    "icon": "/images/apps/stayfree.svg",
     "price": "Free",
     "links": {
       "windows": "https://stayfreeapps.com/",

@@ -1,11 +1,11 @@
 --- 
-title: "QuitUSM"
+title: "The QuitUSM Book"
 author: "Mohamed Lashuel"
 date: "`r Sys.Date()`"
 site: bookdown::bookdown_site
 documentclass: book
 classoption: openany
-url: https://mohamedlashuel.github.io/QuitUSM
+url: https://mohamedlashuel.github.io/QuitUSM-site/book
 description: |
   A free guide on quitting social media
 github-repo: MohamedLashuel/QuitUSM
@@ -48,4 +48,4 @@ If I don't include this zero-size image, there is an ugly gray box around the li
 ![](images/cc.png){width=0px}
 <img src="images/cc.png" alt="CC-BY 4.0 License" width="120"/>
 
-This website's code is open source and hosted on Github [here](https://github.com/MohamedLashuel/QuitUSM/) licensed under the [MIT License](https://github.com/MohamedLashuel/QuitUSM/blob/main/LICENSE).
+This website's code is open source and hosted on Github [here](https://github.com/MohamedLashuel/QuitUSM-site/) licensed under the [MIT License](https://github.com/MohamedLashuel/QuitUSM-site/blob/main/LICENSE).
