@@ -1,7 +1,9 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="article container container--narrow">
+{#- Set `toc: false` in front matter to hide the contents list on one page. -#}
+{%- set contents = (content | tableOfContents) if toc !== false else "" -%}
+<article class="article article--toc container">
   <header class="article__header">
     <h1 class="article__title">{{ title }}</h1>
     {% if author or showDate %}
@@ -12,6 +14,12 @@ layout: layouts/base.njk
     </p>
     {% endif %}
   </header>
+  {% if contents %}
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 class="toc__title" id="toc-title">Contents</h2>
+    {{ contents | safe }}
+  </nav>
+  {% endif %}
   <div class="prose">
     {{ content | safe }}
   </div>

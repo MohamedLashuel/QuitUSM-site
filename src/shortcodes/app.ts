@@ -1,10 +1,10 @@
-import { readdirSync } from "node:fs";
-import { parse } from "node:path";
+import { existsSync } from "node:fs";
 import markdownIt from "markdown-it";
+import { ICONS_DIR, ICONS_URL } from "../paths";
+import { escapeHtml } from "../utils/escapeHtml";
 import { icon } from "./icon";
 
-export const APP_ICON_DIR = "public/images/icons/apps";
-const APP_ICON_URL = "/images/icons/apps";
+// App cards, used in the best social media blockers article
 
 export const PLATFORMS = {
   chrome: "Chrome",
@@ -33,25 +33,21 @@ export type App = AppData & { icon: string };
 
 const md = markdownIt({ html: true });
 
-const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
-
 const isPlatform = (key: string): key is Platform => Object.hasOwn(PLATFORMS, key);
 
-/** Read on each call so icons added while `npm start` is running are picked up. */
-const listAppIcons = (): string[] => readdirSync(APP_ICON_DIR);
+/** Checks whether a file exists on disk. Tests pass a fake one so they don't depend on real icon files. */
+export type FileExists = (diskPath: string) => boolean;
 
-/** Returns the URL of the one icon file named after the app id, or throws if there are none or several. */
-export const findAppIcon = (id: string, files: string[]): string => {
-  const matches = files.filter((file) => parse(file).name === id);
-  if (matches.length !== 1) {
-    throw new Error(`app shortcode: "${id}" needs exactly one icon named "${id}.*" in ${APP_ICON_DIR}, found ${matches.length}`);
-  }
-  return `${APP_ICON_URL}/${matches[0]}`;
+/** App icons are PNGs named after the app id (e.g. "stayfree" → apps/stayfree.png). Returns the icon's site URL. */
+export const appIconPath = (id: string, fileExists: FileExists = existsSync): string => {
+  const file = `apps/${id}.png`;
+  const diskPath = `${ICONS_DIR}/${file}`;
+  if (!fileExists(diskPath)) throw new Error(`app shortcode: "${id}" needs an icon at ${diskPath}`);
+  return `${ICONS_URL}/${file}`;
 };
 
 /** Throws at build time so a typo in apps.json breaks the build instead of silently dropping content. */
-export const validateApp = (id: string, app: Partial<AppData> | undefined, iconFiles: string[] = listAppIcons()): App => {
+export const validateApp = (id: string, app: Partial<AppData> | undefined, fileExists: FileExists = existsSync): App => {
   if (!app) throw new Error(`app shortcode: unknown app "${id}" (add it to src/_data/apps.json)`);
   if (!app.name || !app.price) throw new Error(`app shortcode: "${id}" needs a name and a price`);
   const links = Object.entries(app.links ?? {});
@@ -60,7 +56,7 @@ export const validateApp = (id: string, app: Partial<AppData> | undefined, iconF
   if (unknown.length > 0) {
     throw new Error(`app shortcode: "${id}" has unknown platform(s) ${unknown.join(", ")}; use one of ${Object.keys(PLATFORMS).join(", ")}`);
   }
-  return { ...(app as AppData), icon: findAppIcon(id, iconFiles) };
+  return { ...(app as AppData), icon: appIconPath(id, fileExists) };
 };
 
 const platformIcon = (platform: Platform): string => icon(`platforms/${platform}`, "app-card__link-icon");
@@ -79,7 +75,7 @@ const renderPrice = (price: string): string => {
  * Renders one app card. Output has no blank lines or indentation so Markdown treats it as a single HTML block.
  * The description is Markdown, rendered here because Nunjucks runs before Markdown and would leave it raw.
  */
-export const renderApp = (id: string, app: App, description: string): string =>
+const renderValidatedApp = (id: string, app: App, description: string): string =>
   [
     `<div class="app-card">`,
     `<div class="app-card__leftcol">`,
@@ -95,3 +91,11 @@ export const renderApp = (id: string, app: App, description: string): string =>
     `</ul>`,
     `</div>`,
   ].join("");
+
+/** Validates the app's apps.json entry, then renders its card. */
+export const renderApp = (
+  id: string,
+  app: Partial<AppData> | undefined,
+  description: string,
+  fileExists: FileExists = existsSync,
+): string => renderValidatedApp(id, validateApp(id, app, fileExists), description);

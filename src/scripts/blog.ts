@@ -1,4 +1,4 @@
-import { PAGE_SIZE, planView, statusMessage, type BlogView } from "./lib/blogFilter";
+import { planView, statusMessage, type BlogView } from "./blogFilter";
 
 const SELECTORS = {
   search: "[data-blog-search]",
@@ -8,6 +8,8 @@ const SELECTORS = {
   empty: "[data-blog-empty]",
   status: "[data-blog-status]",
 } as const;
+
+const PAGE_SIZE = 6;
 
 type BlogElements = Record<keyof typeof SELECTORS, HTMLElement> & { input: HTMLInputElement };
 

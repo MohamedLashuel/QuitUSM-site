@@ -1,5 +1,3 @@
-export const PAGE_SIZE = 6;
-
 /** What the blog list should currently show. */
 export type BlogView<T> = { visible: T[]; matchCount: number; hasMore: boolean };
 
