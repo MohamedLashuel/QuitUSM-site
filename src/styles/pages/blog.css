@@ -97,6 +97,11 @@
   margin-top: var(--space-48);
 }
 
+/* Aligns the shared CTA card with the post grid instead of the home page's inset */
+.blog__submit {
+  margin: var(--space-64) 0 0;
+}
+
 @media (width < 1024px) {
   .post-grid {
     grid-template-columns: repeat(2, 1fr);

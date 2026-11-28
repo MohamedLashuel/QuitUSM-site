@@ -12,7 +12,6 @@
 .app-card__leftcol {
   display: flex;
   flex-direction: column;
-  width: var(--space-64);
   align-items: center;
   justify-content: center;
 }
@@ -30,6 +29,7 @@
   min-width: 0;
   flex-basis: 0;
   flex-grow: 1;
+  align-self: center;
 }
 
 .prose .app-card__name {
@@ -53,6 +53,7 @@
   line-height: var(--line-height-body);
   color: var(--color-primary-dark);
   background: var(--color-primary-light); 
+  max-width: var(--space-96)
 }
 
 .free {
@@ -71,8 +72,12 @@
   border-left: 1px solid var(--color-border);
 }
 
-.app-card__links li {
-  margin-bottom: calc(-1 * var(--space-16));
+.app-card ul {
+  line-height: 1.5;
+}
+
+.app-card li {
+  margin-bottom: var(--space-8);
 }
 
 .app-card__link {

@@ -32,4 +32,13 @@ scripts: [blog]
   <div class="blog__more">
     <button class="button" type="button" data-blog-more hidden>Load more</button>
   </div>
+
+  <section class="cta card blog__submit" aria-labelledby="blog-submit-title">
+    <div class="cta__body">
+      <h2 class="cta__title" id="blog-submit-title">Want to write for QuitUSM?</h2>
+      <p class="cta__description">If you've written or want to write anything about social media/screen addictions, be it advice, stories, reflections, etc. send it our way. Already-published pieces are welcome too. Seriously, don't feel shy!</p>
+    </div>
+    {% icon "article", "cta__icon" %}
+    <a class="button cta__button" href="mailto:{{ site.contactEmail }}?subject=Blog%20submission">Submit a piece</a>
+  </section>
 </div>

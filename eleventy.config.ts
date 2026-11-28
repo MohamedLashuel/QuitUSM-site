@@ -2,6 +2,8 @@ import { build } from "esbuild";
 import { renderApp, validateApp } from "./src/shortcodes/app";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { icon, PATH_PREFIX } from "./src/shortcodes/icon";
+import mdAnchor from "markdown-it-anchor"
+import mdAttrs from "markdown-it-attrs"
 
 type CollectionItem = { data: Record<string, unknown>; date: Date };
 
@@ -59,6 +61,8 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addFilter("readableDate", (date: Date) =>
     date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   );
+
+  eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(mdAnchor).use(mdAttrs) );
 
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
