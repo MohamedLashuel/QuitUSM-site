@@ -1,6 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ICONS_DIR } from "../src/paths";
 import { PLATFORMS, appIconPath, renderApp, validateApp, type App, type AppData } from "../src/shortcodes/app";
 
 const data: AppData = {
@@ -9,7 +8,7 @@ const data: AppData = {
   price: "$5/month",
 };
 /** A fake disk holding only the icons for the apps "blocker" and "other". */
-const iconFiles = new Set([`${ICONS_DIR}/apps/blocker.png`, `${ICONS_DIR}/apps/other.png`]);
+const iconFiles = new Set([`public/images/icons/apps/blocker.png`, `public/images/icons/apps/other.png`]);
 const fileExists = (diskPath: string) => iconFiles.has(diskPath);
 const app: App = { ...data, icon: "/images/icons/apps/blocker.png" };
 
@@ -27,7 +26,7 @@ describe("appIconPath", () => {
     expect(appIconPath("other", fileExists)).toBe("/images/icons/apps/other.png");
   });
   it("rejects a missing icon, naming the file it looked for", () => {
-    expect(() => appIconPath("missing", fileExists)).toThrow(`"missing" needs an icon at ${ICONS_DIR}/apps/missing.png`);
+    expect(() => appIconPath("missing", fileExists)).toThrow(`"missing" needs an icon at public/images/icons/apps/missing.png`);
   });
 });
 
@@ -87,7 +86,8 @@ describe("renderApp", () => {
   it("gives each link its platform's decorative icon", () => {
     const icon = render().querySelector(".app-card__link-icon")!;
     expect(icon.getAttribute("aria-hidden")).toBe("true");
-    expect(icon.getAttribute("style")).toContain("platforms/firefox.svg");
+    const firefoxPath = readFileSync(`public/images/icons/platforms/firefox.svg`, "utf8").match(/ d="([^"]+)"/)![1];
+    expect(icon.querySelector("path")!.getAttribute("d")).toBe(firefoxPath);
   });
 
   it("names the download list after the app", () => {
@@ -105,9 +105,9 @@ describe("renderApp", () => {
   });
 
   it("only uses classes that some stylesheet defines", () => {
-    const css = readdirSync("src/styles", { recursive: true, encoding: "utf8" })
+    const css = readdirSync("public/styles", { recursive: true, encoding: "utf8" })
       .filter((file) => file.endsWith(".css"))
-      .map((file) => readFileSync(`src/styles/${file}`, "utf8"))
+      .map((file) => readFileSync(`public/styles/${file}`, "utf8"))
       .join("\n");
     const isDefined = (name: string) => new RegExp(`\\.${name}(?![\\w-])`).test(css);
     render({ price: "Free" });
@@ -118,7 +118,7 @@ describe("renderApp", () => {
 
 describe("PLATFORMS", () => {
   it("has an icon file for every platform", () => {
-    const missing = Object.keys(PLATFORMS).filter((platform) => !existsSync(`${ICONS_DIR}/platforms/${platform}.svg`));
+    const missing = Object.keys(PLATFORMS).filter((platform) => !existsSync(`public/images/icons/platforms/${platform}.svg`));
     expect(missing).toEqual([]);
   });
 });

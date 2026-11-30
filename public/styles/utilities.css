@@ -1,21 +1,14 @@
 /* Shared helpers: icons, containers, visually hidden text, skip link, page title */
 
-/* Sized by font-size (1em square) and colored by currentColor; see the `icon` shortcode. */
+/* Inline SVGs sized by font-size (1em square) and colored by currentColor; see the `icon` shortcode.
+   currentColor follows the system text color in forced-colors mode, so no override is needed. */
 .icon {
   display: inline-block;
   flex-shrink: 0;
   width: 1em;
   height: 1em;
   font-size: var(--font-size-24);
-  background-color: currentColor;
-  mask: var(--icon) center / contain no-repeat;
-}
-
-@media (forced-colors: active) {
-  .icon {
-    background-color: CanvasText;
-    forced-color-adjust: none;
-  }
+  fill: currentColor;
 }
 
 .container {

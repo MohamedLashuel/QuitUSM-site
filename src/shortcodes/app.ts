@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import markdownIt from "markdown-it";
-import { ICONS_DIR, ICONS_URL } from "../paths";
 import { escapeHtml } from "../utils/escapeHtml";
 import { icon } from "./icon";
 
@@ -40,10 +39,10 @@ export type FileExists = (diskPath: string) => boolean;
 
 /** App icons are PNGs named after the app id (e.g. "stayfree" → apps/stayfree.png). Returns the icon's site URL. */
 export const appIconPath = (id: string, fileExists: FileExists = existsSync): string => {
-  const file = `apps/${id}.png`;
-  const diskPath = `${ICONS_DIR}/${file}`;
+  const url = `/images/icons/apps/${id}.png`;
+  const diskPath = `public${url}`;
   if (!fileExists(diskPath)) throw new Error(`app shortcode: "${id}" needs an icon at ${diskPath}`);
-  return `${ICONS_URL}/${file}`;
+  return url;
 };
 
 /** Throws at build time so a typo in apps.json breaks the build instead of silently dropping content. */

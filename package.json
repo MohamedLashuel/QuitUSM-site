@@ -19,12 +19,10 @@
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
     "markdown-it": "^14.3.3",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-attrs": "^5.0.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0"
-  },
-  "dependencies": {
-    "markdown-it-anchor": "^10.1.0",
-    "markdown-it-attrs": "^5.0.1"
   }
 }

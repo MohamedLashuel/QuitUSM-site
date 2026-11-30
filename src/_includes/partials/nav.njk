@@ -1,6 +1,6 @@
 <header class="site-header">
   <nav class="nav container" aria-label="Main">
-    <a class="nav__brand" href="/">{{ site.name }}</a>
+    <a class="nav__brand" href="/">QuitUSM</a>
 
     <details class="nav__collapsible" data-dismissible>
       <summary class="nav__toggle">
@@ -10,8 +10,8 @@
 
       <ul class="nav__menu">
         <li><a class="nav__link" href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>
-        <li><a class="nav__link" href="/unplug-challenge">Unplug Challenge</a></li>
-        <li><a class="nav__link" href="/book">The QuitUSM Book</a></li>
+        <li><a class="nav__link" href="/unplug-challenge/" {% if page.url == "/unplug-challenge/" %}aria-current="page"{% endif %}>Unplug Challenge</a></li>
+        <li><a class="nav__link" href="/book/">The QuitUSM Book</a></li>
         <li>
           <details class="nav__dropdown" data-dismissible>
             <summary class="nav__link">

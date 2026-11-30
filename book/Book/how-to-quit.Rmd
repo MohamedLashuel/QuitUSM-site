@@ -27,7 +27,7 @@ Make a serious commitment to quit USM. Don't go back on it and never doubt it.
 
 **4. Add friction**
 
-Whatever you've decided to get rid of, get rid of it completely. Delete your account, delete the app from your phone or computer, install a social media blocker (see our guide [here](../guides/blockers/)), make it as hard to access as possible.
+Whatever you've decided to get rid of, get rid of it completely. Delete your account, delete the app from your phone or computer, install a social media blocker (see our guide [here](/guides/blockers/)), make it as hard to access as possible.
 
 **5. Get on with your life**
 
@@ -38,7 +38,7 @@ The important thing is not to mope about your decision to quit or obsess over US
 ## Can I still use social media for...
 Even if you are committed to quitting USM, you may have legitimate reasons to use social media, or cases you think might blur the line between USM and healthy use. One question you can ask yourself is "Is this the *best* way to accomplish this task?" For example, if you usually scroll through comedy clips on social media to laugh, you may find it better to instead watch a sitcom or stand-up show, which comes with much less downside than USM. If it seems like a poor replacement, remember that since USM is addictive, everything else seems less interesting, informative, or funny in comparison, at least while you're still addicted. 
 
-Even if you use social media websites, you can strictly limit how and when you use them. If you want to keep up with friends' posts, you can decide to check your feed once a week at a specific time. Limiting social media use in this way reduces its addictive potential if you can stick to the schedule. The danger is that by using social media sites, you are putting yourself very close to USM features, increasing the risk you'll click on them on a whim or through habit. For this reason, it's better to cut social media websites out as much as you can. Another strategy is to use tools such as browser extensions (see [our guide on social media blockers](../guides/blockers/)) to specifically block USM features of apps to reduce the danger.
+Even if you use social media websites, you can strictly limit how and when you use them. If you want to keep up with friends' posts, you can decide to check your feed once a week at a specific time. Limiting social media use in this way reduces its addictive potential if you can stick to the schedule. The danger is that by using social media sites, you are putting yourself very close to USM features, increasing the risk you'll click on them on a whim or through habit. For this reason, it's better to cut social media websites out as much as you can. Another strategy is to use tools such as browser extensions (see [our guide on social media blockers](/guides/blockers/)) to specifically block USM features of apps to reduce the danger.
 
 I was tempted to say you should quit using social media in all forms. Unless it's necessary for your job, if you were committed to doing so, you would probably find that it's not actually needed for any reason. Keeping in touch with friends is nice, but you can do that by meeting up in person or texting or calling them on other platforms. This would be the best advice I could give, but I suspected if I said this, some people would ignore it, continue to use social media without regard for the risk, and eventually fall back into USM addiction.
 

@@ -5,7 +5,7 @@ toc: false
 author: Mohamed Lashuel
 ---
 
-These practical tips won't break a social media addiction (see [The QuitUSM Book](/book) for that) but are easy to implement and can help cut down social media use and screen time.
+These practical tips won't break a social media addiction (see [The QuitUSM Book](/book/) for that) but are easy to implement and can help cut down social media use and screen time.
 
 ## 1. Ask yourself why
 

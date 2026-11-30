@@ -1,14 +1,10 @@
 import { build } from "esbuild";
-import { renderApp, validateApp } from "./src/shortcodes/app";
+import { renderApp } from "./src/shortcodes/app";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { icon } from "./src/shortcodes/icon";
-import { relative } from "node:path";
-import {
-  ASSETS_DIR, CONTENT_DIR, DATA_DIR, IMAGES_DIR, IMAGES_URL, INCLUDES_DIR, OUTPUT_DIR, PATH_PREFIX,
-} from "./src/paths";
 import { tableOfContents } from "./src/filters/tableOfContents";
-import mdAnchor from "markdown-it-anchor"
-import mdAttrs from "markdown-it-attrs"
+import mdAnchor from "markdown-it-anchor";
+import mdAttrs from "markdown-it-attrs";
 
 type CollectionItem = { data: Record<string, unknown>; date: Date };
 
@@ -23,32 +19,31 @@ const bundleScripts = () =>
     minify: true,
     format: "esm",
     target: "es2020",
-    outdir: `${ASSETS_DIR}/js`,
+    outdir: "_site/assets/js",
   });
 
-/** Inlines the @imported partials into one minified stylesheet. Site-root URLs (e.g. images/...) are left as-is. */
+/** Inlines the @imported partials into one minified stylesheet. */
 const bundleStyles = () =>
   build({
-    entryPoints: ["src/styles/main.css"],
+    entryPoints: ["public/styles/main.css"],
     bundle: true,
     minify: true,
-    external: [`${IMAGES_URL}/*`],
-    outdir: `${ASSETS_DIR}/css`,
+    outdir: "_site/assets/css",
   });
 
 export default function (eleventyConfig: any) {
-  eleventyConfig.addPassthroughCopy({ [IMAGES_DIR]: IMAGES_URL });
+  eleventyConfig.addPassthroughCopy({ "public/images": "images" });
   eleventyConfig.addPassthroughCopy({ "book/docs": "book" });
 
   eleventyConfig.addWatchTarget("src/scripts/");
-  eleventyConfig.addWatchTarget("src/styles/");
+  eleventyConfig.addWatchTarget("public/styles/");
   eleventyConfig.on("eleventy.before", () => Promise.all([bundleScripts(), bundleStyles()]));
 
   eleventyConfig.addCollection("guides", (api: any) =>
-    api.getFilteredByGlob(`${CONTENT_DIR}/guides/*.md`),
+    api.getFilteredByGlob("content/guides/*.md"),
   );
   eleventyConfig.addCollection("posts", (api: any) =>
-    api.getFilteredByGlob(`${CONTENT_DIR}/blog/*.md`).sort(byNewest),
+    api.getFilteredByGlob("content/blog/*.md").sort(byNewest),
   );
 
   eleventyConfig.addShortcode("icon", icon);
@@ -63,21 +58,21 @@ export default function (eleventyConfig: any) {
     date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   );
 
-  // Use two markdown-it libraries
-  eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(mdAnchor).use(mdAttrs) );
+  // Markdown plugins: ids on headings (for the contents list), and {.class #id} attribute syntax
+  eleventyConfig.amendLibrary("md", (mdLib: any) => mdLib.use(mdAnchor).use(mdAttrs));
 
+  // Prefixes site-root URLs in HTML attributes when built with --pathprefix (e.g. for a GitHub Pages project site).
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   return {
-    // includes and data are given relative to the input folder, as Eleventy expects.
+    // includes and data are relative to the input folder. package.json (prebuild) and the deploy workflow also name _site.
     dir: {
-      input: CONTENT_DIR,
-      includes: relative(CONTENT_DIR, INCLUDES_DIR),
-      data: relative(CONTENT_DIR, DATA_DIR),
-      output: OUTPUT_DIR,
+      input: "content",
+      includes: "../src/_includes",
+      data: "../src/_data",
+      output: "_site",
     },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    pathPrefix: PATH_PREFIX,
   };
 }
