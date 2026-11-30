@@ -1,7 +1,7 @@
 /** Where files live on disk and where they're served on the site. Build code and tests import paths from here. */
 
 /** URL prefix the site is served under on GitHub Pages (https://<user>.github.io/QuitUSM-site/). */
-export const PATH_PREFIX = "/QuitUSM-site/";
+export const PATH_PREFIX = "";
 
 /** Guides, blog posts and page templates (home, blog index, 404...). Eleventy builds pages from this folder; each file's URL follows its path in it. */
 export const CONTENT_DIR = "content";
