@@ -1,0 +1,241 @@
+/* Long-form text (articles, guides, simple pages). Adapted from github-markdown-css, keeping only
+   what our Markdown produces and mapping it onto the design tokens.
+   Element selectors sit in :where() so they carry only the .prose class's weight, letting
+   components placed inside prose (e.g. app cards) override them without extra specificity. */
+
+.prose {
+  font-size: var(--font-size-18);
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+
+/* Block spacing */
+
+.prose :where(p),
+.prose :where(ul),
+.prose :where(ol),
+.prose :where(dl),
+.prose :where(blockquote),
+.prose :where(table),
+.prose :where(pre),
+.prose :where(details) {
+  margin: 0 0 var(--space-24);
+}
+
+/* A paragraph introducing a list reads as one unit with it: the list follows at list-item spacing */
+.prose :where(p:has(+ ul, + ol)) {
+  margin-bottom: var(--space-8);
+}
+
+/* Headings */
+
+.prose :where(h2),
+.prose :where(h3),
+.prose :where(h4),
+.prose :where(h5),
+.prose :where(h6) {
+  margin: var(--space-32) 0 var(--space-16);
+  font-weight: bold;
+  line-height: var(--line-height-heading);
+  scroll-margin-top: var(--space-32);
+}
+
+.prose :where(h2) {
+  margin-top: var(--space-48);
+  padding-bottom: var(--space-8);
+  font-size: var(--font-size-30);
+}
+
+.prose :where(h3) {
+  font-size: var(--font-size-24);
+}
+
+.prose :where(h4) {
+  font-size: var(--font-size-18);
+}
+
+.prose :where(h5) {
+  font-size: var(--font-size-16);
+}
+
+.prose :where(h6) {
+  font-size: var(--font-size-14);
+  color: var(--color-text-muted);
+}
+
+/* Links. Classed links (e.g. app card downloads) are styled by their own component. */
+
+.prose :where(a:not([class])) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+}
+
+.prose :where(a:not([class]):hover) {
+  color: var(--color-primary-hover);
+}
+
+/* Lists */
+
+.prose :where(ul),
+.prose :where(ol) {
+  padding-left: var(--space-32);
+}
+
+.prose :where(li + li) {
+  margin-top: var(--space-8);
+}
+
+.prose :where(li > p) {
+  margin-top: var(--space-16);
+}
+
+.prose :where(li ul),
+.prose :where(li ol) {
+  margin-bottom: 0;
+}
+
+.prose :where(ol ol),
+.prose :where(ul ol) {
+  list-style-type: lower-roman;
+}
+
+.prose :where(ol ol ol),
+.prose :where(ol ul ol),
+.prose :where(ul ol ol),
+.prose :where(ul ul ol) {
+  list-style-type: lower-alpha;
+}
+
+.prose :where(dt) {
+  margin-top: var(--space-16);
+  font-style: italic;
+  font-weight: bold;
+}
+
+.prose :where(dd) {
+  margin: 0 0 var(--space-16);
+  padding: 0 var(--space-16);
+}
+
+/* Quotes and rules */
+
+.prose :where(blockquote) {
+  margin-block: var(--space-32);
+  padding-left: var(--space-24);
+  color: var(--color-text-muted);
+}
+
+.prose :where(blockquote > :first-child) {
+  margin-top: 0;
+}
+
+.prose :where(blockquote > :last-child) {
+  margin-bottom: 0;
+}
+
+.prose :where(hr) {
+  height: var(--space-4);
+  margin: var(--space-48) 0;
+  background: var(--color-border);
+}
+
+/* Media */
+
+.prose :where(img) {
+  margin-block: var(--space-32);
+  border-radius: var(--radius);
+}
+
+/* Inline text */
+
+.prose :where(mark) {
+  color: inherit;
+  background: var(--color-highlight);
+}
+
+.prose :where(code),
+.prose :where(kbd),
+.prose :where(pre) {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-16);
+}
+
+.prose :where(code) {
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius);
+  background: var(--color-neutral-light);
+}
+
+.prose :where(:is(h2, h3, h4, h5, h6) code) {
+  font-size: inherit;
+}
+
+.prose :where(kbd) {
+  display: inline-block;
+  padding: 0 var(--space-8);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-body);
+  vertical-align: middle;
+  background: var(--color-neutral-light);
+  box-shadow: inset 0 -1px 0 var(--color-border);
+}
+
+/* Code blocks */
+
+.prose :where(pre) {
+  padding: var(--space-24);
+  overflow: auto;
+  line-height: 1.5;
+  background: var(--color-neutral-light);
+  border-radius: var(--radius);
+}
+
+.prose :where(pre code) {
+  padding: 0;
+  font-size: inherit;
+  white-space: pre;
+  background: none;
+}
+
+/* Tables: scroll sideways rather than overflow the column */
+
+.prose :where(table) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose :where(th),
+.prose :where(td) {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-border);
+}
+
+.prose :where(th) {
+  font-weight: bold;
+  text-align: left;
+}
+
+.prose :where(tr:nth-child(2n)) {
+  background: var(--color-neutral-light);
+}
+
+/* Disclosure */
+
+.prose :where(summary) {
+  cursor: pointer;
+}
+
+/* Flush with the container's edges. Last so it beats the margins above. */
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}

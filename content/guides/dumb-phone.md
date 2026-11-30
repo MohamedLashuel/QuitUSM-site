@@ -2,6 +2,8 @@
 title: How to Turn Your Smart Phone Into a Dumb Phone
 author: Mohamed Lashuel
 cc_license: true
+date: 2026-11-29
+showDate: true
 ---
 
 Phones have become nearly indispensible in today's world. It's incredible that a device that fits in the palm of our hand can make calls, help us navigate, message friends, and more. The dark side is that same device can hook us, disrupting our focus, wasting our time, and disconnecting us from the world. When it's on us, we check it constantly, and when it's not, we feel a certain unease and anxiety.
@@ -10,7 +12,7 @@ Phones have become nearly indispensible in today's world. It's incredible that a
 
 However, most of us already have smart phones and are hesitant to switch for one reason or another - for example, maybe you need a specific app which a dumb phone won't have. In that case, there's a lot you can do to make your phone "dumber" or less addictive without having to get a new one.
 
-*Steps were tested on the latest iOS 27 and Android 16 versions as of this article's last edited date*
+*Steps were tested on the latest iOS 27 and Android 16 versions as of this article's last edited date.*
 
 ## Remove unnecessary apps
 

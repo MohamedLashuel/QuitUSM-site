@@ -19,9 +19,6 @@
 .app-card__icon {
   height: var(--space-64);
   width: var(--space-64);
-}
-
-.prose .app-card__icon {
   margin: 0;
 }
 
@@ -32,12 +29,12 @@
   align-self: center;
 }
 
-.prose .app-card__name {
+.app-card__name {
   margin: 0 0 var(--space-12);
   scroll-margin-top: var(--space-24);
 }
 
-.prose .app-card__body > :last-child {
+.app-card__body > :last-child {
   margin-bottom: 0;
 }
 
@@ -78,6 +75,11 @@
 
 .app-card li {
   margin-bottom: var(--space-8);
+}
+
+/* The links column is spaced by its flex gap, not by prose's list-item margin */
+.app-card__links > li {
+  margin-top: 0;
 }
 
 .app-card__link {

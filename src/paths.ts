@@ -3,11 +3,8 @@
 /** URL prefix the site is served under on GitHub Pages (https://<user>.github.io/QuitUSM-site/). */
 export const PATH_PREFIX = "/QuitUSM-site/";
 
-/** Writing only (guides, blog posts). Eleventy builds pages from this folder; each file's URL follows its path in it. */
+/** Guides, blog posts and page templates (home, blog index, 404...). Eleventy builds pages from this folder; each file's URL follows its path in it. */
 export const CONTENT_DIR = "content";
-
-/** Page templates (home, blog index, 404...), registered from code and served at their path in this folder. */
-export const PAGES_DIR = "src/pages";
 
 /** Layouts and partials, and global data files. */
 export const INCLUDES_DIR = "src/_includes";

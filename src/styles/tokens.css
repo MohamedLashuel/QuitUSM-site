@@ -8,6 +8,7 @@
   --color-primary-dark: oklch(0.28 0.08 257);
   --color-primary-light: oklch(0.96 0.018 257);
   --color-neutral-light: oklch(0.96 0 0);
+  --color-highlight: oklch(0.97 0.07 100);
   --color-on-primary: var(--color-on-dark);
   --color-on-primary-muted: oklch(0.84 0.05 257);
   --color-on-dark: oklch(0.98 0.008 257);
@@ -43,6 +44,7 @@
 
   /* Typography */
   --font-family: Verdana, Geneva, sans-serif;
+  --font-family-mono: ui-monospace, Menlo, Consolas, monospace;
   --font-size-12: 12px;
   --font-size-14: 14px;
   --font-size-16: 16px;

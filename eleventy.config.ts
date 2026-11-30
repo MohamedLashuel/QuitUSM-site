@@ -4,7 +4,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import { icon } from "./src/shortcodes/icon";
 import { relative } from "node:path";
 import {
-  ASSETS_DIR, CONTENT_DIR, DATA_DIR, IMAGES_DIR, IMAGES_URL, INCLUDES_DIR, OUTPUT_DIR, PAGES_DIR, PATH_PREFIX,
+  ASSETS_DIR, CONTENT_DIR, DATA_DIR, IMAGES_DIR, IMAGES_URL, INCLUDES_DIR, OUTPUT_DIR, PATH_PREFIX,
 } from "./src/paths";
 import { tableOfContents } from "./src/filters/tableOfContents";
 import mdAnchor from "markdown-it-anchor"
@@ -43,8 +43,6 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addWatchTarget("src/scripts/");
   eleventyConfig.addWatchTarget("src/styles/");
   eleventyConfig.on("eleventy.before", () => Promise.all([bundleScripts(), bundleStyles()]));
-
-  eleventyConfig.addWatchTarget(PAGES_DIR, { resetConfig: true });
 
   eleventyConfig.addCollection("guides", (api: any) =>
     api.getFilteredByGlob(`${CONTENT_DIR}/guides/*.md`),

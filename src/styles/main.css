@@ -5,6 +5,7 @@
 @import "./utilities.css";
 @import "./layout/nav.css";
 @import "./layout/footer.css";
+@import "./components/prose.css";
 @import "./components/button.css";
 @import "./components/card.css";
 @import "./components/app-card.css";
