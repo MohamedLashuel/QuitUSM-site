@@ -36,7 +36,7 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addPassthroughCopy({ "book/docs": "book" });
   // Images kept beside a page's Markdown (e.g. guides/dumb-phone/photo.jpg, used as ![…](photo.jpg)) are
   // copied next to that page's output, so relative paths keep working. Only referenced files are copied.
-  eleventyConfig.addPassthroughCopy("**/*.{jpg,jpeg,png,gif,webp,avif,svg}", { mode: "html-relative" });
+  eleventyConfig.addPassthroughCopy("content/**/*.{jpg,jpeg,png,gif,webp,avif,svg}", { mode: "html-relative" });
 
   eleventyConfig.addWatchTarget("src/scripts/");
   eleventyConfig.addWatchTarget("public/styles/");

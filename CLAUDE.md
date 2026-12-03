@@ -1,6 +1,6 @@
 # Project
 
-This is the project directory for my website QuitUSM. It is a static website built with Eleventy, containing a book written in R Bookdown.
+This is the project directory for my website QuitUSM. It is a static website built with Eleventy, containing a book written in R Bookdown. It is published on Cloudflare with a Worker.
 
 # Design Guidelines
 

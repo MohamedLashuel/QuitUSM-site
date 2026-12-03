@@ -1,1 +1,3 @@
-- Dumb phone article: add pictures
+- Set up comment system
+- Create discord
+- Hobbies article
