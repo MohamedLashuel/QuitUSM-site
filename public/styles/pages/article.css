@@ -57,6 +57,37 @@
   text-decoration: underline;
 }
 
+/* Numbered sections (`numbered: true` in front matter). CSS counters, so the numbers follow the
+   headings' order and stay out of the text, ids and copied text. The contents list lists the
+   same h2s, so it counts them the same way. Only headings directly in the text count, not those
+   inside components such as app cards. */
+.article--numbered .prose,
+.article--numbered .toc__list {
+  counter-reset: section;
+}
+
+.article--numbered .prose > h2 {
+  counter-reset: subsection;
+}
+
+.article--numbered .prose > h2::before {
+  counter-increment: section;
+  content: counter(section) ". ";
+}
+
+.article--numbered .prose > h3::before {
+  counter-increment: subsection;
+  content: counter(section) "." counter(subsection) " ";
+}
+
+.article--numbered .toc__list > li {
+  counter-increment: section;
+}
+
+.article--numbered .toc__link::before {
+  content: counter(section) ". ";
+}
+
 .article__header {
   margin-bottom: var(--space-48);
 }

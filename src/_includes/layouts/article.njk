@@ -1,9 +1,16 @@
 ---
 layout: layouts/base.njk
 ---
-{#- Set `toc: false` in front matter to hide the contents list on one page. -#}
+{#- Article front matter (all optional except title):
+      title:       the page heading (base.njk also uses it for the <title>)
+      description: the meta description (used by base.njk)
+      author:      shown as "By <author>" under the title
+      showDate:    true to show the page date under the title
+      toc:         false to hide the contents list (it also hides itself with fewer than 2 sections)
+      numbered:    true to number the sections (h2 "1.", h3 "1.1"), with the contents list to match
+      cc_license:  true to add the CC BY 4.0 licence footer -#}
 {%- set contents = (content | tableOfContents) if toc !== false else "" -%}
-<article class="article article--toc container">
+<article class="article article--toc container{% if numbered %} article--numbered{% endif %}">
   <header class="article__header">
     <h1 class="article__title">{{ title }}</h1>
     {% if author or showDate %}

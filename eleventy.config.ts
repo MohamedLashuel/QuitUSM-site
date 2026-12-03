@@ -34,13 +34,17 @@ const bundleStyles = () =>
 export default function (eleventyConfig: any) {
   eleventyConfig.addPassthroughCopy({ "public/images": "images" });
   eleventyConfig.addPassthroughCopy({ "book/docs": "book" });
+  // Images kept beside a page's Markdown (e.g. guides/dumb-phone/photo.jpg, used as ![…](photo.jpg)) are
+  // copied next to that page's output, so relative paths keep working. Only referenced files are copied.
+  eleventyConfig.addPassthroughCopy("**/*.{jpg,jpeg,png,gif,webp,avif,svg}", { mode: "html-relative" });
 
   eleventyConfig.addWatchTarget("src/scripts/");
   eleventyConfig.addWatchTarget("public/styles/");
   eleventyConfig.on("eleventy.before", () => Promise.all([bundleScripts(), bundleStyles()]));
 
   eleventyConfig.addCollection("guides", (api: any) =>
-    api.getFilteredByGlob("content/guides/*.md"),
+    // Also matches guides kept in their own folder with their images (guides/<slug>/<slug>.md)
+    api.getFilteredByGlob("content/guides/**/*.md"),
   );
   eleventyConfig.addCollection("posts", (api: any) =>
     api.getFilteredByGlob("content/blog/*.md").sort(byNewest),
@@ -53,6 +57,7 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addGlobalData("year", new Date().getFullYear());
   // Request files with build time (cache busting)
   eleventyConfig.addGlobalData("buildTime", Date.now());
+  
   eleventyConfig.addFilter("tableOfContents", tableOfContents);
   eleventyConfig.addFilter("readableDate", (date: Date) =>
     date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),

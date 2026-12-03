@@ -1,3 +1,7 @@
+# Project
+
+This is the project directory for my website QuitUSM. It is a static website built with Eleventy, containing a book written in R Bookdown.
+
 # Design Guidelines
 
 - Use design tokens wherever possible

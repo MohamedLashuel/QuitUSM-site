@@ -32,6 +32,8 @@ These steps will make your phone less engaging to look at, making it more boring
 
 ### Turn on grayscale
 
+![Screenshot of a grayscale iPhone home screen](gray-home.png){width=384px}
+
 **On iPhone:** In Settings, search for *Color Filters*. Enable Color Fliters, then select "Grayscale" if it's not already selected.
 
 **On Android:** In Settings, search for *Color Correction*. Enable it, then scroll down to select "Grayscale" if it's not already selected.
@@ -53,6 +55,8 @@ These steps will make your phone less engaging to look at, making it more boring
 The Home screen on both iPhones and Android phones gives you convenient access to all your apps. To reduce the time you spend on these apps, you can make it less convenient.
 
 ### On Android
+
+![A screenshot of the OLauncher home screen](olauncher.png){width=384px}
 
 Download the **Olauncher** app. Olauncher provides a minimal home screen with no icons. Once installed, configure to your liking.
 
@@ -94,17 +98,25 @@ Every notification we receive interrupts our normal lives and pulls us back into
 
 ### Disable notification badges
 
+![Screenshot showing apps with notification badges](notification-badges.jpg){width=768px}
+
 **On Android:** In Settings, navigate to *Notifications -> Advanced Settings*. Disable "App icon badges"
 
 **On iPhone:** In each app's notification settings, disable "Badges".
 
 ### Use Scheduled Summary
 
+![Screenshots showing the use of Scheduled Summary](notification-summary.jpg)
+*Credit: https://www.macrumors.com/how-to/use-notification-summary/*
+
 Scheduled Summary is an iOS feature which delivers notifications in one block all at once at a set time in the day, rather than immediately when they happen. This feature works best for apps that you want to get notifications for, but don't want to get interrupted throughout the day for.
 
 **To use:** In Settings, search for *Scheduled Summary*. Configure it from there.
 
 ## Assistive Access
+
+![Screenshots showing an iPhone on Assistive Access](assistive-access.png)
+*Credit: https://support.apple.com/en-qa/guide/assistive-access-iphone/welcome/ios*
 
 Assistive Access is an iOS feature that was created for accessibility purposes, but can be used to temporarily turn your phone into a dumb phone. It limits you to only using a pre-selected list of apps and blocks the rest. You can enable it and disable it at any time, though it'll take around half a minute for each, preventing you from checking apps on impulse.
 
