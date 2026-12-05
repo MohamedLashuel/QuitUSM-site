@@ -1,3 +1,2 @@
 - Set up comment system
-- Create discord
 - Hobbies article

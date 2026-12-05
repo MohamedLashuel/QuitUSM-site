@@ -25,6 +25,9 @@
   --color-green-light: oklch(0.96 0.018 152);
   --color-green-dark: oklch(0.28 0.08 152);
 
+  /* Form errors: AA contrast (4.5:1) on the background */
+  --color-error: oklch(0.5 0.19 27);
+
   /* Spacing */
   --space-4: 4px;
   --space-8: 8px;

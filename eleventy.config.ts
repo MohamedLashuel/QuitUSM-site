@@ -14,7 +14,7 @@ const byNewest = (a: CollectionItem, b: CollectionItem): number =>
 // Convert .ts scripts to .js
 const bundleScripts = () =>
   build({
-    entryPoints: ["src/scripts/nav.ts", "src/scripts/blog.ts"],
+    entryPoints: ["src/scripts/nav.ts", "src/scripts/blog.ts", "src/scripts/comments.ts", "src/scripts/adminComments.ts"],
     bundle: true,
     minify: true,
     format: "esm",
@@ -39,6 +39,7 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addPassthroughCopy("content/**/*.{jpg,jpeg,png,gif,webp,avif,svg}", { mode: "html-relative" });
 
   eleventyConfig.addWatchTarget("src/scripts/");
+  eleventyConfig.addWatchTarget("src/shared/");
   eleventyConfig.addWatchTarget("public/styles/");
   eleventyConfig.on("eleventy.before", () => Promise.all([bundleScripts(), bundleStyles()]));
 

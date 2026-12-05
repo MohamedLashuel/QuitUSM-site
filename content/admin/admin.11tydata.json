@@ -1,0 +1,5 @@
+{
+  "//": "Admin pages: protected by a Cloudflare Access application on /admin/*, unstyled, and kept out of search engines.",
+  "eleventyExcludeFromCollections": true,
+  "permalink": "/admin/{{ page.fileSlug }}/"
+}

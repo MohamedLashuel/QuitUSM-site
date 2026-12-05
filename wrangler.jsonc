@@ -1,11 +1,43 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "quitusm-site",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-27",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "_site"
+    "directory": "_site",
+    "binding": "ASSETS",
+    // Only the API runs the Worker; every other request is served straight from the static assets
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quitusm-comments",
+      // Replace with the id printed by `npx wrangler d1 create quitusm-comments`
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      // Comment submissions per client IP
+      "name": "COMMENT_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
+  // Sends new-comment notifications. The recipient (NOTIFY_TO secret) must be verified in Email Routing.
+  "send_email": [{ "name": "NOTIFY" }],
+  "vars": {
+    // Cloudflare Access: the team name (<team>.cloudflareaccess.com) and the /admin application's AUD tag
+    "ACCESS_TEAM": "REPLACE_ME",
+    "ACCESS_AUD": "REPLACE_ME"
   }
+  // Secrets (set with `npx wrangler secret put <NAME>`, or in .dev.vars locally):
+  //   TURNSTILE_SECRET  Turnstile widget secret key
+  //   NOTIFY_FROM       Sender address on the site's domain, e.g. comments@<domain>
+  //   NOTIFY_TO         Your verified Email Routing destination address
 }

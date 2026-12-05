@@ -122,6 +122,10 @@
   width: auto;
 }
 
+.invitation-to-comment {
+  font-style: italic;
+}
+
 /* Not enough room beside the text: the contents list sits above it instead */
 @media (width < 1280px) {
   .article--toc {

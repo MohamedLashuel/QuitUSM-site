@@ -20,6 +20,22 @@
   background: var(--color-primary-hover);
 }
 
+/* A lighter button for secondary actions (Cancel, Load more) */
+.button--secondary {
+  color: var(--color-text);
+  background: var(--color-background);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.button--secondary:hover {
+  background: var(--color-primary-light);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .button--disabled,
 .button--disabled:hover {
   color: var(--color-text-muted);

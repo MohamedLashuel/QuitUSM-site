@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pending comments | QuitUSM admin</title>
+  <script type="module" src="/assets/js/adminComments.js?v={{ buildTime }}"></script>
+</head>
+<body>
+  <main>
+    <h1>Pending comments</h1>
+    <p id="admin-status" role="status"></p>
+    <table data-pending>
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Comment</th><th scope="col">Article</th><th scope="col">Submitted</th><th scope="col">Actions</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button type="button" data-pending-more hidden>Load more</button>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

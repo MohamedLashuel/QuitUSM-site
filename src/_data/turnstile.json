@@ -1,0 +1,4 @@
+{
+  "//": "Public Turnstile site key. This is Cloudflare's always-pass test key: replace it with your widget's key before deploying.",
+  "siteKey": "1x00000000000000000000AA"
+}

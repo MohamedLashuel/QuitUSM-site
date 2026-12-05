@@ -3,12 +3,26 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["node"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["eleventy.config.ts", "vitest.config.ts", "src/**/*.ts", "claude_tests/**/*.ts"]
+  "include": [
+    "eleventy.config.ts",
+    "vitest.config.ts",
+    "src/**/*.ts",
+    "claude_tests/**/*.ts"
+  ],
+  "exclude": [
+    "claude_tests/worker/**"
+  ]
 }
