@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `wrangler dev`. These are Cloudflare's Turnstile test keys (always pass).
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Local only: treat every request as admin, since Cloudflare Access can't run locally
+DEV_ADMIN=false

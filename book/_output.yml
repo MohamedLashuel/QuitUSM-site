@@ -1,11 +1,8 @@
 bookdown::bs4_book:
   css: style.css
+  includes:
+    before_body: home-link.html
   config:
-    toc:
-      before: |
-        <li><a href="./">The QuitUSM Book</a></li>
-      after: |
-        <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
     edit: null
     download: ["pdf", "epub"]
 bookdown::pdf_book:
