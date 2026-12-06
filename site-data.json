@@ -1,0 +1,9 @@
+{
+  "email": "mohamed.lashuel@proton.me",
+  "notificationSender": "comments@quitusm.org",
+  "repo": "https://github.com/MohamedLashuel/QuitUSM-site",
+  "discord": "https://discord.com/invite/Tc6RGf9CkA",
+  "turnstile": {
+    "siteKey": "0x4AAAAAAGigZfblH1tT7P22"
+  }
+}

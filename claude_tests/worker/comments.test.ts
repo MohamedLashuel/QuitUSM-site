@@ -4,6 +4,7 @@ import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import type { Comment } from "../../src/shared/comments";
+import siteData from "../../site-data.json";
 import { app } from "../../worker/index";
 import type { Env } from "../../worker/env";
 
@@ -69,8 +70,6 @@ const env = (): Env => ({
   ACCESS_TEAM: TEAM,
   ACCESS_AUD: AUD,
   TURNSTILE_SECRET: "secret",
-  NOTIFY_FROM: "comments@quitusm.test",
-  NOTIFY_TO: "owner@quitusm.test",
 });
 
 let backgroundWork: Promise<unknown>[] = [];
@@ -138,7 +137,7 @@ describe("posting a comment", () => {
     expect(comment).toMatchObject({ article: "/guides/tips/", author: "Sam", content: "Nice", approved: false, replyTo: null });
 
     await Promise.all(backgroundWork);
-    expect(sentEmails).toEqual([expect.objectContaining({ from: "comments@quitusm.test", to: "owner@quitusm.test" })]);
+    expect(sentEmails).toEqual([expect.objectContaining({ from: siteData.notificationSender, to: siteData.email })]);
   });
 
   it("stores a blank name as null (Anonymous)", async () => {

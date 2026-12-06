@@ -20,7 +20,7 @@ export const PLATFORMS = {
 
 export type Platform = keyof typeof PLATFORMS;
 
-/** An app as written in src/_data/apps.json. */
+/** An app as written under "apps" in content/guides/blockers/blockers.11tydata.json. */
 export type AppData = {
   name: string;
   links: Partial<Record<Platform, string>>;
@@ -45,9 +45,9 @@ export const appIconPath = (id: string, fileExists: FileExists = existsSync): st
   return url;
 };
 
-/** Throws at build time so a typo in apps.json breaks the build instead of silently dropping content. */
+/** Throws at build time so a typo in the app data breaks the build instead of silently dropping content. */
 export const validateApp = (id: string, app: Partial<AppData> | undefined, fileExists: FileExists = existsSync): App => {
-  if (!app) throw new Error(`app shortcode: unknown app "${id}" (add it to src/_data/apps.json)`);
+  if (!app) throw new Error(`app shortcode: unknown app "${id}" (add it to content/guides/blockers/blockers.11tydata.json)`);
   if (!app.name || !app.price) throw new Error(`app shortcode: "${id}" needs a name and a price`);
   const links = Object.entries(app.links ?? {});
   if (links.length === 0) throw new Error(`app shortcode: "${id}" has no download links`);
@@ -91,7 +91,7 @@ const renderValidatedApp = (id: string, app: App, description: string): string =
     `</div>`,
   ].join("");
 
-/** Validates the app's apps.json entry, then renders its card. */
+/** Validates the app's data entry, then renders its card. */
 export const renderApp = (
   id: string,
   app: Partial<AppData> | undefined,

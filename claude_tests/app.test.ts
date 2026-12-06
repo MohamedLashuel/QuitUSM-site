@@ -123,9 +123,9 @@ describe("PLATFORMS", () => {
   });
 });
 
-describe("apps.json", () => {
+describe("blockers app data", () => {
   it("has a valid entry and an icon file for every app", () => {
-    const apps = JSON.parse(readFileSync("src/_data/apps.json", "utf8")) as Record<string, AppData>;
+    const { apps } = JSON.parse(readFileSync("content/guides/blockers/blockers.11tydata.json", "utf8")) as { apps: Record<string, AppData> };
     Object.entries(apps).forEach(([id, data]) => expect(() => validateApp(id, data)).not.toThrow());
   });
 });

@@ -7,8 +7,6 @@ export type Env = {
   ACCESS_TEAM: string;
   ACCESS_AUD: string;
   TURNSTILE_SECRET: string;
-  NOTIFY_FROM?: string;
-  NOTIFY_TO?: string;
   /** "true" makes every localhost request an admin, for `wrangler dev` (Access can't run locally) */
   DEV_ADMIN?: string;
 };

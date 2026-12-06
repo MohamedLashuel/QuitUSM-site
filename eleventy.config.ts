@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { build } from "esbuild";
 import { renderApp } from "./src/shortcodes/app";
 import { HtmlBasePlugin } from "@11ty/eleventy";
@@ -7,6 +8,10 @@ import mdAnchor from "markdown-it-anchor";
 import mdAttrs from "markdown-it-attrs";
 
 type CollectionItem = { data: Record<string, unknown>; date: Date };
+
+// Project-level site data (contact email, Turnstile key), exposed to templates as `site`
+const SITE_DATA = "site-data.json";
+const readSiteData = (): unknown => JSON.parse(readFileSync(SITE_DATA, "utf8"));
 
 const byNewest = (a: CollectionItem, b: CollectionItem): number =>
   b.date.getTime() - a.date.getTime();
@@ -55,6 +60,9 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addPairedShortcode("appcard", function (this: any, description: string, id: string) {
     return renderApp(id, this.ctx.apps?.[id], description);
   });
+  // A function, so --serve picks up edits to the file on rebuild
+  eleventyConfig.addGlobalData("site", readSiteData);
+  eleventyConfig.addWatchTarget(SITE_DATA);
   eleventyConfig.addGlobalData("year", new Date().getFullYear());
   // Request files with build time (cache busting)
   eleventyConfig.addGlobalData("buildTime", Date.now());
@@ -71,11 +79,10 @@ export default function (eleventyConfig: any) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   return {
-    // includes and data are relative to the input folder. package.json (prebuild) and the deploy workflow also name _site.
+    // includes is relative to the input folder. There is no global data folder: site data comes from site-data.json. package.json (prebuild) and the deploy workflow also name _site.
     dir: {
       input: "content",
       includes: "../src/_includes",
-      data: "../src/_data",
       output: "_site",
     },
     markdownTemplateEngine: "njk",

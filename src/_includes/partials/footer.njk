@@ -1,18 +1,18 @@
 <footer class="site-footer">
   <div class="footer container">
     <div class="footer__links">
-      <a href="https://github.com/MohamedLashuel/QuitUSM-site" class="footer__icon-link" title="GitHub">
+      <a href="{{ site.repo }}" class="footer__icon-link" title="GitHub">
         {% icon "github", "footer__icon" %}
       </a>
-      <a class="footer__icon-link" href="https://discord.com/invite/Tc6RGf9CkA" title="Join our Discord community">
+      <a class="footer__icon-link" href="{{ site.discord }}" title="Join our Discord community">
         {% icon "discord", "footer__icon" %}
         Join our Discord community
       </a>
     </div>
     <div class="footer__contact">
       <p class="footer__heading">Contact</p>
-      <a href="mailto:mohamed.lashuel@proton.me">mohamed.lashuel@proton.me</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </div>
-    <p class="footer__legal">&copy; {{ year }} QuitUSM. Released under the <a href="https://github.com/MohamedLashuel/QuitUSM-site/blob/master/LICENSE">MIT License.</a></p>
+    <p class="footer__legal">&copy; {{ year }} QuitUSM. Released under the <a href="{{ site.repo }}/blob/master/LICENSE">MIT License.</a></p>
   </div>
 </footer>

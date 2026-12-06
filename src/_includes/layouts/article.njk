@@ -40,7 +40,7 @@ layout: layouts/base.njk
   {% if comments !== false %}
   <p class="invitation-to-comment prose">Have any suggestions, feedback, or ideas? Leave a comment below - I review them all.</p>
   <section class="comments" id="comments" aria-labelledby="comments-title"
-    data-article="{{ page.url }}" data-turnstile-site-key="{{ turnstile.siteKey }}">
+    data-article="{{ page.url }}" data-turnstile-site-key="{{ site.turnstile.siteKey }}">
     <h2 class="comments__title" id="comments-title" tabindex="-1">Comments</h2>
     <noscript><p class="comments__empty">Comments need JavaScript. Turn it on to read and post comments.</p></noscript>
   </section>

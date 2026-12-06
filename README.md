@@ -21,9 +21,9 @@ Other commands:
 One-time setup for a new Cloudflare account or domain. Run `npx wrangler login` first.
 
 1. **Database:** `npx wrangler d1 create quitusm-comments`, put the printed `database_id` in `wrangler.jsonc`, then `npx wrangler d1 migrations apply quitusm-comments --remote`
-2. **Spam protection:** create a Turnstile widget for the site's domain. Put its site key in `src/_data/turnstile.json` and its secret in the Worker with `npx wrangler secret put TURNSTILE_SECRET`
+2. **Spam protection:** create a Turnstile widget for the site's domain. Put its site key in `site-data.json` (under `turnstile.siteKey`) and its secret in the Worker with `npx wrangler secret put TURNSTILE_SECRET`
 3. **Admin login:** in Zero Trust, create a Cloudflare Access application for `<domain>/admin` that only lets you in. Put the team name (`<team>.cloudflareaccess.com`) and the application's AUD tag in `wrangler.jsonc` as `ACCESS_TEAM` and `ACCESS_AUD`. Sign in at `/admin/auth/`
-4. **Notifications:** turn on Email Routing for the domain and verify your address as a destination. Then `npx wrangler secret put NOTIFY_TO` (that address) and `npx wrangler secret put NOTIFY_FROM` (a sender on the domain, e.g. `comments@<domain>`)
+4. **Notifications:** turn on Email Routing for the domain and verify your address as a destination. Notifications go from `notificationSender` to `email`, both in `site-data.json`
 5. **Deploy:** `npm run deploy` builds the site and deploys the Worker. Attach the domain to the Worker under its Settings, Domains & Routes
 
 Later deploys need only `npm run deploy`.
