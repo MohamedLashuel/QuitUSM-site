@@ -2,6 +2,8 @@
 
 The site is built with Eleventy and published on Cloudflare as a Worker. The Worker serves the built site from `_site/` as static assets and runs code only for `/api/*`. A D1 database is used for comments, alongside Cloudflare Access for authorizing.
 
+Tests are managed by Claude Code only for its own purposes, I have not managed them at all.
+
 ## Local development
 
 1. Install Node.js (with npm), then run `npm i` in the project directory
