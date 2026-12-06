@@ -1,7 +1,15 @@
 node_modules/
 _site/
+
 book/.Rproj.user
 book/rsconnect
 book/.Rhistory
 book/Notes
 book/.positai
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
